@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Special for You ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #f8f0ff,
+                #eee0fa,
+                #fff8ed
+            );
+            font-family: Georgia, serif;
+            color: #58366f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 430px;
+            min-height: 420px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 25px;
+            padding: 35px 22px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(100, 60, 130, 0.12);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .welcome-screen {
+            display: block;
+        }
+
+        .envelope-screen {
+            display: none;
+        }
+
+        .envelope {
+            font-size: 85px;
+            margin: 30px 0;
+            cursor: pointer;
+        }
+
+        .tap-text {
+            font-size: 13px;
+            color: #9875aa;
+        }
+
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 10px;
+            height: 10px;
+            z-index: 5;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        button {
+            background: #8053a0;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .letter-screen {
+    animation: appear 1s ease;
+}
+
+.letter-paper {
+    background: #fffaf0;
+    padding: 25px 18px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(80, 40, 100, 0.12);
+    text-align: left;
+}
+
+.letter-paper p {
+    margin-bottom: 15px;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.signature {
+    text-align: right;
+    color: #8053a0;
+    font-style: italic;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- WELCOME SCREEN -->
+        <div class="welcome-screen">
+            <h1>Yayyyy! 🎉❤️</h1>
+            <p>Someone has something special for you!</p>
+        </div>
+
+        <!-- ENVELOPE SCREEN -->
+        <div class="envelope-screen">
+            <h2>Psst... Baby ❤️</h2>
+            <p>You have a little something waiting for you.</p>
+
+           <div class="envelope" onclick="openLetter()">💌</div>
+
+            <p class="tap-text">Tap the envelope, my love 👆</p>
+        </div>
+             <!-- LETTER SCREEN -->
+<div class="letter-screen" style="display: none;">
+
+    <h2>To My Favourite Person ❤️</h2>
+
+    <div class="letter-paper">
+        <p>
+            My love, congratulations! 🥹❤️
+        </p>
+
+        <p>
+            Today is a reminder of how far you have come,
+            the hard work you have put in, and the beautiful
+            journey that brought you here.
+        </p>
+
+        <p>
+            I hope you never forget how special this moment is.
+            You deserve every bit of happiness that comes with it.
+        </p>
+
+        <p>
+            I am so proud of you, baby.
+        </p>
+        <p class="signature">
+            With all my love,<br>
+            Your Rahrah ❤️
+        </p>
+    </div>
+
+    <button onclick="showVoiceNote()">
+        There's more, baby ❤️
+    </button>
+
+</div>
+
+<!-- VOICE NOTE SCREEN -->
+<div class="voice-screen" style="display: none;">
+
+    <h2>A Little Message From Me 🥹</h2>
+
+    <p>
+        Sometimes words aren't enough,
+        so I made something for you.
+    </p>
+
+    <div style="font-size: 65px; margin: 25px;">
+        🎧
+    </div>
+
+    <p class="tap-text">
+        Your favourite voice is waiting here ❤️
+    </p>
+
+    <audio id="myVoice" controls>
+        <source src="my-voice.aac" type="audio/aac">
+    </audio>
+
+         <button onclick="showMemories()">
+    Let's relive our memories ❤️
+</button>
+
+</div>
+<!-- OUR MEMORIES SCREEN -->
+<div class="memories-screen" style="display: none;">
+
+    <h2>Our Little World ❤️</h2>
+
+    <p>
+        A few moments, a thousand memories.
+    </p>
+
+    <div style="font-size: 45px; margin: 20px;">
+        🎞️
+    </div>
+
+    <video width="100%" controls style="border-radius: 15px;">
+        <source src="our memories.mp4" type="video/mp4">
+        Your browser does not support this video.
+    </video>
+
+    <p class="tap-text" style="margin-top: 15px;">
+        Every moment with you is special. ❤️
+    </p>
+
+</div>
+</div>
+    </div>
+
+    <script>
+
+        // CONFETTI
+        function createConfetti() {
+            const colours = [
+                "#b78bd4",
+                "#8053a0",
+                "#f2d5a7",
+                "#e8b9db",
+                "#ffffff"
+            ];
+
+            for (let i = 0; i < 100; i++) {
+                const piece = document.createElement("div");
+
+                piece.classList.add("confetti");
+
+                piece.style.left = Math.random() * 100 + "vw";
+                piece.style.backgroundColor =
+                    colours[Math.floor(Math.random() * colours.length)];
+
+                piece.style.animationDelay = Math.random() * 2 + "s";
+
+                document.body.appendChild(piece);
+
+                setTimeout(() => {
+                    piece.remove();
+                }, 5000);
+            }
+        }
+
+        // SHOW ENVELOPE AFTER WELCOME
+        window.addEventListener("load", () => {
+
+            createConfetti();
+
+            setTimeout(() => {
+
+                document.querySelector(".welcome-screen").style.display = "none";
+
+                document.querySelector(".envelope-screen").style.display = "block";
+
+            }, 4000);
+
+        });
+           function openLetter() {
+    document.querySelector(".envelope-screen").style.display = "none";
+
+    document.querySelector(".letter-screen").style.display = "block";
+}
+ function showVoiceNote() {
+    document.querySelector(".letter-screen").style.display = "none";
+
+    document.querySelector(".voice-screen").style.display = "block";
+}
+   function showMemories() {
+    document.querySelector(".voice-screen").style.display = "none";
+
+    document.querySelector(".memories-screen").style.display = "block";
+}
+    </script>
+
+</body>
+</html>
